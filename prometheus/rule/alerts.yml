@@ -1,0 +1,11 @@
+groups:
+  - name: Alerts
+    rules:
+      - alert: IsNodeExporterDown
+        expr: up{job="windows"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node Exporter ist nicht erreichbar"
+          description: "Der Node Exporter für den Job 'windows' meldet sich nicht seit 1 Minute."

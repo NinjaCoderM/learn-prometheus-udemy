@@ -4,5 +4,6 @@ services:
     image: prom/prometheus
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./rule:/etc/prometheus/rule
     ports:
       - "9090:9090"
