@@ -23,12 +23,14 @@ services:
       - 3100:3100
     ##command: -config.file=/etc/loki/local-config.yml
 
-  promtail:
-    image: grafana/promtail
+  alloy:
+    image: grafana/alloy:latest
+    ports:
+      - "12345:12345"
     volumes:
       - /mnt/c/var/log:/var/log:ro
-      - ./promtail-config.yml:/etc/promtail/config.yml
-    command: -config.file=/etc/promtail/config.yml
+      - ./alloy-config.river:/etc/alloy/config.river
+    command: run /etc/alloy/config.river --server.http.listen-addr=0.0.0.0:12345
     networks:
       - monitoring
 

@@ -1,0 +1,31 @@
+local.file_match "windowslogs" {
+  path_targets = [{"__path__" = "/var/log/*.log"}]
+  sync_period  = "5s"
+}
+
+loki.source.file "win_src" {
+  targets    = local.file_match.windowslogs.targets
+  forward_to = [loki.process.win_proc.receiver]
+}
+
+loki.process "win_proc" {
+  stage.static_labels {
+    values = {
+      job  = "varlogs",
+      team = "DevOps",
+      env  = "PROD",
+    }
+  }
+  forward_to = [loki.write.local_loki.receiver]
+}
+
+loki.write "local_loki" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+
+logging {
+  level  = "debug"
+  format = "logfmt"
+}
