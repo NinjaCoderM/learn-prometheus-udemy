@@ -11,10 +11,17 @@ clients:
 scrape_configs:
   - job_name: windowslogs
     static_configs:
-      - targets:
-          - localhost
-        labels:
-          job: varlogs
-          __path__: /var/log/*.log
-          team: "DevOps"
-          env: "PROD"
+    - targets:
+        - localhost
+      labels:
+        job: varlogs
+        __path__: /var/log/*.log
+        team: "DevOps"
+        env: "PROD"
+        component:
+    pipeline_stages:
+      - logfmt:
+          mapping:
+            component:
+      - labels:
+        component:
